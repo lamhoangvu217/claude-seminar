@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tối ưu Claude Code — Seminar nội bộ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* palette — dark cool neutral with teal accent */
+    --bg:        oklch(0.17 0.012 235);
+    --bg-2:      oklch(0.21 0.013 235);
+    --surface:   oklch(0.24 0.014 235);
+    --surface-2: oklch(0.28 0.015 235);
+    --line:      oklch(0.34 0.013 235);
+    --line-soft: oklch(0.30 0.013 235);
+    --fg:        oklch(0.97 0.005 235);
+    --fg-2:      oklch(0.82 0.010 235);
+    --muted:     oklch(0.62 0.013 235);
+    --dim:       oklch(0.48 0.015 235);
+    --accent:    oklch(0.78 0.115 188);   /* teal */
+    --accent-2:  oklch(0.84 0.135 80);    /* amber */
+    --rose:      oklch(0.72 0.130 18);
+    --violet:    oklch(0.74 0.115 295);
+    --green:     oklch(0.78 0.130 150);
+
+    /* type scale */
+    --type-display:  120px;
+    --type-title:    72px;
+    --type-h2:       56px;
+    --type-subtitle: 40px;
+    --type-body:     32px;
+    --type-small:    26px;
+    --type-mono:     26px;
+    --type-label:    24px;
+
+    /* spacing */
+    --pad-x:      120px;
+    --pad-top:    100px;
+    --pad-bottom: 96px;
+    --gap-title:  56px;
+    --gap-item:   28px;
+
+    --serif: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html, body {
+    margin: 0;
+    background: #000;
+    font-family: var(--serif);
+    color: var(--fg);
+  }
+
+  /* ====== TWEAK: palette ====== */
+  /* default = teal night, already set above */
+  html[data-palette="amber"] {
+    --bg:        oklch(0.16 0.014 40);
+    --bg-2:      oklch(0.20 0.016 40);
+    --surface:   oklch(0.23 0.018 40);
+    --surface-2: oklch(0.27 0.020 40);
+    --line:      oklch(0.34 0.018 40);
+    --line-soft: oklch(0.30 0.016 40);
+    --fg:        oklch(0.97 0.008 60);
+    --fg-2:      oklch(0.84 0.014 60);
+    --muted:     oklch(0.64 0.018 50);
+    --dim:       oklch(0.50 0.020 50);
+    --accent:    oklch(0.82 0.135 75);   /* amber primary */
+    --accent-2:  oklch(0.74 0.140 30);   /* terracotta secondary */
+  }
+  html[data-palette="magenta"] {
+    --bg:        oklch(0.16 0.020 300);
+    --bg-2:      oklch(0.20 0.024 300);
+    --surface:   oklch(0.24 0.026 300);
+    --surface-2: oklch(0.28 0.028 300);
+    --line:      oklch(0.34 0.024 300);
+    --line-soft: oklch(0.30 0.022 300);
+    --fg:        oklch(0.97 0.006 320);
+    --fg-2:      oklch(0.84 0.014 320);
+    --muted:     oklch(0.64 0.020 310);
+    --dim:       oklch(0.50 0.022 310);
+    --accent:    oklch(0.76 0.150 340);  /* hot magenta */
+    --accent-2:  oklch(0.78 0.130 285);  /* violet pair */
+    --violet:    oklch(0.78 0.130 285);
+  }
+  html[data-palette="daylight"] {
+    --bg:        oklch(0.97 0.005 90);
+    --bg-2:      oklch(0.94 0.008 90);
+    --surface:   oklch(0.91 0.010 90);
+    --surface-2: oklch(0.88 0.012 90);
+    --line:      oklch(0.82 0.012 90);
+    --line-soft: oklch(0.86 0.010 90);
+    --fg:        oklch(0.18 0.012 240);
+    --fg-2:      oklch(0.32 0.014 240);
+    --muted:     oklch(0.50 0.012 240);
+    --dim:       oklch(0.62 0.012 240);
+    --accent:    oklch(0.50 0.130 195);   /* deeper teal for contrast */
+    --accent-2:  oklch(0.58 0.150 50);    /* burnt amber */
+  }
+
+  /* ====== TWEAK: typo ====== */
+  /* default = modern sans (Be Vietnam Pro) */
+  html[data-typo="editorial"] {
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  html[data-typo="editorial"] .title,
+  html[data-typo="editorial"] .s1 h1,
+  html[data-typo="editorial"] .s13 h1,
+  html[data-typo="editorial"] .vs-card h3,
+  html[data-typo="editorial"] .s11 .demoplate h3,
+  html[data-typo="editorial"] .s12 .card h3,
+  html[data-typo="editorial"] .s10 .top h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+  }
+  html[data-typo="mono"] {
+    --serif: "JetBrains Mono", ui-monospace, monospace;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  html[data-typo="mono"] .title,
+  html[data-typo="mono"] .s1 h1,
+  html[data-typo="mono"] .s13 h1 {
+    letter-spacing: -0.04em;
+    font-weight: 500;
+  }
+  html[data-typo="mono"] .s1 h1 { font-size: 132px; }
+  html[data-typo="mono"] .s13 h1 { font-size: 200px; }
+
+  /* ====== TWEAK: vibe ====== */
+  /* default = soft (already set) */
+  html[data-vibe="crisp"] .vs-card,
+  html[data-vibe="crisp"] .code,
+  html[data-vibe="crisp"] .s4 .scenario,
+  html[data-vibe="crisp"] .s5 .right .filebox,
+  html[data-vibe="crisp"] .s5 .tip,
+  html[data-vibe="crisp"] .s6 .tree,
+  html[data-vibe="crisp"] .s8 .compare .card,
+  html[data-vibe="crisp"] .s9 .right .bullet,
+  html[data-vibe="crisp"] .s10 .node,
+  html[data-vibe="crisp"] .s10 .node code,
+  html[data-vibe="crisp"] .s11 .demoplate,
+  html[data-vibe="crisp"] .s12 .card,
+  html[data-vibe="crisp"] .s2 .compare-table,
+  html[data-vibe="crisp"] .pill,
+  html[data-vibe="crisp"] .s8 .compare .card,
+  html[data-vibe="crisp"] .filebox-body,
+  html[data-vibe="crisp"] .s7 .ctxbar { border-radius: 2px !important; }
+  html[data-vibe="crisp"] .vs-card,
+  html[data-vibe="crisp"] .s10 .node,
+  html[data-vibe="crisp"] .s8 .compare .card,
+  html[data-vibe="crisp"] .s12 .card,
+  html[data-vibe="crisp"] .s2 .compare-table { border-width: 0.5px; }
+  html[data-vibe="crisp"] .s5 .tip { border-radius: 0 !important; }
+
+  html[data-vibe="brutalist"] .vs-card,
+  html[data-vibe="brutalist"] .code,
+  html[data-vibe="brutalist"] .s4 .scenario,
+  html[data-vibe="brutalist"] .s5 .right .filebox,
+  html[data-vibe="brutalist"] .s5 .tip,
+  html[data-vibe="brutalist"] .s6 .tree,
+  html[data-vibe="brutalist"] .s8 .compare .card,
+  html[data-vibe="brutalist"] .s9 .right .bullet,
+  html[data-vibe="brutalist"] .s10 .node,
+  html[data-vibe="brutalist"] .s10 .node code,
+  html[data-vibe="brutalist"] .s11 .demoplate,
+  html[data-vibe="brutalist"] .s12 .card,
+  html[data-vibe="brutalist"] .s2 .compare-table,
+  html[data-vibe="brutalist"] .pill,
+  html[data-vibe="brutalist"] .filebox-body { border-radius: 0 !important; }
+  html[data-vibe="brutalist"] .vs-card,
+  html[data-vibe="brutalist"] .s4 .scenario,
+  html[data-vibe="brutalist"] .s5 .right .filebox,
+  html[data-vibe="brutalist"] .s6 .tree,
+  html[data-vibe="brutalist"] .s8 .compare .card,
+  html[data-vibe="brutalist"] .s10 .node,
+  html[data-vibe="brutalist"] .s11 .demoplate,
+  html[data-vibe="brutalist"] .s12 .card,
+  html[data-vibe="brutalist"] .s2 .compare-table { border-width: 2px !important; }
+  html[data-vibe="brutalist"] .vs-card.hero { border-color: var(--accent) !important; }
+  html[data-vibe="brutalist"] .s2 .compare-table { background: var(--bg); }
+  html[data-vibe="brutalist"] .s12 .card,
+  html[data-vibe="brutalist"] .s8 .compare .card,
+  html[data-vibe="brutalist"] .s11 .demoplate { box-shadow: 6px 6px 0 var(--accent); }
+  html[data-vibe="brutalist"] .s10 .node { box-shadow: 4px 4px 0 var(--line); }
+  html[data-vibe="brutalist"] .eyebrow { background: var(--accent); color: var(--bg); padding: 6px 12px; display: inline-block; }
+
+
+  deck-stage {
+    background: #000;
+  }
+
+  section {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--serif);
+    font-weight: 400;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ========== shared helpers ========== */
+  .frame {
+    position: absolute;
+    inset: 0;
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: var(--type-label);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .slide-num {
+    position: absolute;
+    bottom: 36px;
+    right: 56px;
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+  .slide-foot {
+    position: absolute;
+    bottom: 36px;
+    left: 56px;
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+  }
+
+  h1, h2, h3, p, ul, ol, li, figure, blockquote {
+    margin: 0;
+    padding: 0;
+  }
+  ul, ol { list-style: none; }
+
+  .title {
+    font-size: var(--type-title);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    font-size: var(--type-subtitle);
+    line-height: 1.2;
+    color: var(--fg-2);
+    font-weight: 400;
+  }
+
+  .body {
+    font-size: var(--type-body);
+    line-height: 1.45;
+    color: var(--fg-2);
+  }
+
+  .mono {
+    font-family: var(--mono);
+  }
+
+  .accent { color: var(--accent); }
+  .amber  { color: var(--accent-2); }
+  .muted  { color: var(--muted); }
+
+  /* code blocks */
+  .code {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 36px;
+    font-family: var(--mono);
+    font-size: var(--type-mono);
+    line-height: 1.55;
+    color: var(--fg);
+    white-space: pre;
+    overflow: hidden;
+  }
+  .code .c-cmt { color: var(--dim); }
+  .code .c-key { color: var(--accent); }
+  .code .c-str { color: var(--accent-2); }
+  .code .c-fn  { color: var(--violet); }
+  .code .c-num { color: var(--green); }
+  .code .c-tag { color: var(--rose); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 22px;
+    color: var(--fg-2);
+    background: rgba(255,255,255,0.02);
+  }
+  .pill .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ========== SLIDE 1 — Title ========== */
+  .s1 {
+    background:
+      radial-gradient(1100px 700px at 78% 20%, oklch(0.30 0.045 195 / 0.55), transparent 60%),
+      radial-gradient(900px 600px at 12% 92%, oklch(0.27 0.040 215 / 0.45), transparent 60%),
+      var(--bg);
+  }
+  .s1 .frame { justify-content: center; padding-left: 140px; }
+  .s1 .kicker {
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 56px;
+  }
+  .s1 .kicker .badge {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid color-mix(in oklch, var(--accent) 50%, transparent);
+    padding: 8px 16px;
+    border-radius: 4px;
+  }
+  .s1 .kicker .meta {
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .s1 h1 {
+    font-size: 168px;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    max-width: 1500px;
+  }
+  .s1 .underline {
+    color: var(--accent);
+    position: relative;
+  }
+  .s1 .sub {
+    margin-top: 48px;
+    font-size: 44px;
+    color: var(--fg-2);
+    font-weight: 300;
+    max-width: 1200px;
+    line-height: 1.25;
+  }
+  .s1 .terminal {
+    position: absolute;
+    right: 120px;
+    bottom: 120px;
+    width: 560px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 28px;
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--fg-2);
+  }
+  .s1 .terminal .bar {
+    display: flex; gap: 8px; margin-bottom: 18px;
+  }
+  .s1 .terminal .bar i {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--line);
+    display: inline-block;
+  }
+  .s1 .terminal .bar i:nth-child(1) { background: oklch(0.62 0.13 25); }
+  .s1 .terminal .bar i:nth-child(2) { background: oklch(0.78 0.13 80); }
+  .s1 .terminal .bar i:nth-child(3) { background: oklch(0.72 0.13 145); }
+  .s1 .terminal .row { line-height: 1.7; }
+  .s1 .terminal .prompt { color: var(--accent); }
+  .s1 .cursor {
+    display: inline-block; width: 12px; height: 24px;
+    background: var(--accent); vertical-align: -4px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ========== SLIDE 2 — Claude là gì ========== */
+  .s2 .lead {
+    font-size: 30px;
+    line-height: 1.45;
+    color: var(--fg-2);
+    max-width: 1500px;
+    margin-top: 8px;
+  }
+  .s2 .lead b { color: var(--fg); font-weight: 500; }
+  .s2 .compare-table {
+    margin-top: 36px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .s2 .compare-table .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .s2 .compare-table .head .col {
+    padding: 26px 36px;
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+  }
+  .s2 .compare-table .head .col.left {
+    color: var(--muted);
+  }
+  .s2 .compare-table .head .col.right {
+    color: var(--accent);
+    background: linear-gradient(180deg, oklch(0.26 0.030 200) 0%, oklch(0.24 0.020 215) 100%);
+    border-left: 1px solid var(--line);
+  }
+  .s2 .compare-table .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .s2 .compare-table .row + .row .cell { border-top: 1px solid var(--line-soft); }
+  .s2 .compare-table .cell {
+    padding: 28px 36px;
+    font-size: 28px;
+    line-height: 1.4;
+  }
+  .s2 .compare-table .cell.left {
+    color: var(--muted);
+  }
+  .s2 .compare-table .cell.right {
+    color: var(--fg);
+    background: linear-gradient(180deg, oklch(0.24 0.025 200 / 0.6) 0%, oklch(0.22 0.018 215 / 0.5) 100%);
+    border-left: 1px solid var(--line);
+    font-weight: 500;
+  }
+  .s2 .compare-table .cell .arrow {
+    color: var(--dim);
+    margin: 0 6px;
+  }
+  .s2 .compare-table .cell.right .mark {
+    color: var(--accent);
+    font-family: var(--mono);
+    margin-right: 10px;
+  }
+  .s2 .closing {
+    margin-top: 36px;
+    font-size: 30px;
+    color: var(--fg-2);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+  }
+  .s2 .closing b { color: var(--fg); font-style: normal; font-weight: 500; }
+
+  /* ========== legacy SLIDE 2 (kept for reference) ========== */
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .vs-card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .vs-card.hero {
+    background: linear-gradient(180deg, oklch(0.26 0.025 200) 0%, oklch(0.22 0.018 215) 100%);
+    border-color: color-mix(in oklch, var(--accent) 35%, var(--line));
+  }
+  .vs-card .label {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .vs-card.hero .label { color: var(--accent); }
+  .vs-card h3 {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .vs-card ul { display: flex; flex-direction: column; gap: 18px; }
+  .vs-card li {
+    font-size: 28px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    padding-left: 28px;
+    position: relative;
+  }
+  .vs-card li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--dim);
+  }
+  .vs-card.hero li::before { color: var(--accent); }
+
+  /* ========== SLIDE 3 — Claude Code là gì ========== */
+  .s3 .frame { gap: 48px; }
+  .s3 .layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    flex: 1;
+    align-items: center;
+  }
+  .s3 .body-list {
+    display: flex; flex-direction: column; gap: 32px;
+    font-size: 32px; line-height: 1.45; color: var(--fg-2);
+  }
+  .s3 .body-list .item {
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+  .s3 .body-list .num {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 26px;
+    padding-top: 6px;
+    min-width: 36px;
+  }
+  .s3 .quote {
+    margin-top: 24px;
+    font-size: 30px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 28px;
+    max-width: 900px;
+  }
+  .s3 .quote em { color: var(--fg); font-style: normal; font-weight: 500; }
+
+  /* ========== SLIDE 4 — Pain ========== */
+  .s4 .frame { justify-content: space-between; }
+  .s4 .scenario {
+    margin-top: 40px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 56px 64px;
+    max-width: 1500px;
+  }
+  .s4 .scenario .quote {
+    font-size: 44px;
+    line-height: 1.35;
+    color: var(--fg);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .s4 .scenario .quote::before {
+    content: "“";
+    font-family: var(--serif);
+    color: var(--accent);
+    font-size: 80px;
+    line-height: 0;
+    vertical-align: -22px;
+    margin-right: 8px;
+  }
+  .s4 .scenario .meta {
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--muted);
+  }
+  .s4 .pains {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .s4 .pains .pain {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    font-size: 28px;
+    color: var(--fg-2);
+    line-height: 1.45;
+  }
+  .s4 .pains .pain b { color: var(--accent-2); font-weight: 500; }
+
+  /* ========== SLIDE 5 — CLAUDE.md ========== */
+  .s5 .layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    flex: 1;
+  }
+  .s5 .left { display: flex; flex-direction: column; gap: 24px; }
+  .s5 .left .body { font-size: 28px; }
+  .s5 .left ul { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+  .s5 .left li {
+    font-size: 27px; color: var(--fg-2); line-height: 1.4;
+    padding-left: 30px; position: relative;
+  }
+  .s5 .left li::before {
+    content: ""; position: absolute; left: 0; top: 16px;
+    width: 14px; height: 2px; background: var(--accent);
+  }
+  .s5 .right .filebox {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .s5 .right .filebox-head {
+    background: var(--surface);
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--mono); font-size: 24px; color: var(--fg-2);
+  }
+  .s5 .right .filebox-head::before {
+    content: "▤"; color: var(--accent);
+  }
+  .s5 .right .filebox-body {
+    padding: 22px 32px;
+    font-family: var(--mono);
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--fg);
+    white-space: pre;
+  }
+  .s5 .tip {
+    margin-top: 28px;
+    padding: 20px 28px;
+    background: color-mix(in oklch, var(--accent-2) 12%, var(--bg));
+    border-left: 3px solid var(--accent-2);
+    border-radius: 4px;
+    font-size: 24px;
+    color: var(--fg-2);
+    line-height: 1.4;
+  }
+  .s5 .tip b { color: var(--accent-2); font-weight: 600; }
+
+  /* ========== SLIDE 6 — Chia nhỏ ========== */
+  .s6 .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    flex: 1;
+  }
+  .s6 .col h3 {
+    font-size: 28px;
+    font-family: var(--mono);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  .s6 .tree {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 36px;
+    font-family: var(--mono);
+    font-size: 24px;
+    line-height: 1.7;
+    color: var(--fg-2);
+    white-space: pre;
+  }
+  .s6 .tree b { color: var(--accent); font-weight: 500; }
+  .s6 .tree .arrow { color: var(--accent-2); }
+
+  /* ========== SLIDE 7 — Context window ========== */
+  .s7 .ctxbar {
+    margin: 36px 0 24px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--surface);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--line);
+  }
+  .s7 .ctxbar .fill {
+    width: 86%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 70%, var(--rose) 100%);
+  }
+  .s7 .ctxbar .ticks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .s7 .ctxbar .ticks span {
+    width: 1px; background: rgba(0,0,0,0.4); height: 100%;
+  }
+  .s7 .ctxlabel {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .s7 .cmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  .s7 .cmd-table th, .s7 .cmd-table td {
+    text-align: left;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+    font-size: 28px;
+    color: var(--fg-2);
+    vertical-align: top;
+  }
+  .s7 .cmd-table th {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+    padding-top: 0;
+  }
+  .s7 .cmd-table .cmd {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 28px;
+    font-weight: 500;
+    width: 240px;
+  }
+  .s7 .cmd-table .when {
+    color: var(--muted);
+    width: 480px;
+  }
+
+  /* ========== SLIDE 8 — Caveman ========== */
+  .s8 .frame { gap: 28px; }
+  .s8 .lead {
+    font-size: 30px; color: var(--fg-2); line-height: 1.4;
+    max-width: 1500px;
+  }
+  .s8 .compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    margin-top: 18px;
+  }
+  .s8 .compare .card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 36px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .s8 .compare .card.caveman {
+    border-color: color-mix(in oklch, var(--accent) 45%, var(--line));
+    background: linear-gradient(180deg, oklch(0.26 0.030 195) 0%, var(--bg-2) 100%);
+  }
+  .s8 .compare .head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 24px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .s8 .compare .tokens {
+    font-family: var(--mono);
+    font-size: 24px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--fg-2);
+  }
+  .s8 .compare .caveman .tokens { color: var(--accent); }
+  .s8 .compare .quote {
+    font-size: 26px;
+    line-height: 1.45;
+    color: var(--fg);
+  }
+  .s8 .install {
+    display: flex; gap: 28px; align-items: center; margin-top: 8px;
+  }
+  .s8 .install .code { padding: 18px 24px; font-size: 24px; }
+  .s8 .install .trigger {
+    font-family: var(--mono); font-size: 24px; color: var(--muted);
+  }
+  .s8 .install .trigger code {
+    color: var(--accent-2); background: var(--surface); padding: 4px 10px; border-radius: 4px; font-size: 24px;
+  }
+
+  /* ========== SLIDE 9 — Agents intro ========== */
+  .s9 .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    flex: 1;
+    align-items: center;
+  }
+  .s9 .left .lead {
+    font-size: 36px; line-height: 1.4; color: var(--fg-2);
+    margin-top: 8px; max-width: 760px;
+  }
+  .s9 .left .lead b { color: var(--fg); font-weight: 500; }
+  .s9 .right { display: flex; flex-direction: column; gap: 18px; }
+  .s9 .right h4 {
+    font-family: var(--mono); font-size: 24px; color: var(--accent);
+    letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .s9 .right .bullet {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 22px 26px;
+    font-size: 26px;
+    color: var(--fg-2);
+    line-height: 1.4;
+  }
+  .s9 .right .bullet b { color: var(--fg); font-weight: 500; }
+  .s9 .arrows {
+    position: absolute; bottom: 80px; left: 120px; right: 120px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); color: var(--muted); font-size: 22px;
+  }
+
+  /* ========== SLIDE 10 — Flow diagram ========== */
+  .s10 { background: var(--bg); }
+  .s10 .frame { padding-top: 70px; padding-bottom: 60px; }
+  .s10 .top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 36px;
+  }
+  .s10 .top h2 {
+    font-size: 56px; font-weight: 600; letter-spacing: -0.018em;
+  }
+  .s10 .top .key {
+    font-family: var(--mono); font-size: 24px; color: var(--muted);
+    max-width: 620px; line-height: 1.5; text-align: right;
+  }
+  .s10 .top .key b { color: var(--accent-2); font-weight: 500; }
+
+  .s10 .flow {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 320px 1fr 380px;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .s10 .lane {
+    display: flex; flex-direction: column;
+    gap: 16px;
+  }
+
+  .s10 .node {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 24px;
+    display: flex; flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .s10 .node .role {
+    font-family: var(--mono);
+    font-size: 24px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .s10 .node .text {
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--fg);
+  }
+  .s10 .node .text .small {
+    font-size: 24px;
+    color: var(--muted);
+    display: block;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  .s10 .node code {
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--fg);
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: 6px;
+    display: block;
+    line-height: 1.5;
+    white-space: pre;
+  }
+
+  .s10 .n-user .role     { color: var(--violet); }
+  .s10 .n-user           { border-color: color-mix(in oklch, var(--violet) 40%, var(--line)); }
+  .s10 .n-claude .role   { color: var(--accent); }
+  .s10 .n-claude         { border-color: color-mix(in oklch, var(--accent) 40%, var(--line)); }
+  .s10 .n-system .role   { color: var(--muted); }
+  .s10 .n-db .role       { color: var(--green); }
+  .s10 .n-db             { border-color: color-mix(in oklch, var(--green) 40%, var(--line)); }
+  .s10 .n-ui .role       { color: var(--accent-2); }
+  .s10 .n-ui             { border-color: color-mix(in oklch, var(--accent-2) 40%, var(--line)); }
+
+  /* center column (claude steps + arrows) */
+  .s10 .center {
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative;
+  }
+  .s10 .step {
+    display: grid;
+    grid-template-columns: 60px 1fr 60px;
+    align-items: center;
+    gap: 12px;
+    min-height: 110px;
+  }
+  .s10 .step .arrow-l, .s10 .step .arrow-r {
+    height: 2px;
+    background: var(--line);
+    position: relative;
+    color: var(--line); /* drives arrowhead via currentColor */
+  }
+  /* forward (rightward) arrowhead — just past the RIGHT end of the bar */
+  .s10 .step .arrow-l.fwd::after,
+  .s10 .step .arrow-r.fwd::after {
+    content: ""; position: absolute; left: 100%; top: -5px;
+    width: 0; height: 0;
+    border: 6px solid transparent; border-left-color: currentColor;
+  }
+  /* back (leftward) arrowhead — just past the LEFT end of the bar */
+  .s10 .step .arrow-l.back::before,
+  .s10 .step .arrow-r.back::before {
+    content: ""; position: absolute; right: 100%; top: -5px;
+    width: 0; height: 0;
+    border: 6px solid transparent; border-right-color: currentColor;
+  }
+  /* hide empty arrow slots */
+  .s10 .step .arrow-l:empty:not(.fwd):not(.back),
+  .s10 .step .arrow-r:empty:not(.fwd):not(.back) { display: none; }
+
+  /* per-step colors */
+  .s10 .step.in    .arrow-l { background: var(--violet);   color: var(--violet); }
+  .s10 .step.tool  .arrow-r { background: var(--accent);   color: var(--accent); }
+  .s10 .step.return .arrow-r { background: var(--green);   color: var(--green); }
+  .s10 .step.out   .arrow-l { background: var(--accent-2); color: var(--accent-2); }
+
+  .s10 .step .node { width: 100%; box-sizing: border-box; }
+
+  /* numbered cycle indicators */
+  .s10 .cycle {
+    position: absolute;
+    left: -42px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .s10 .legend {
+    display: flex; gap: 28px;
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-family: var(--mono); font-size: 24px; color: var(--muted);
+  }
+  .s10 .slide-foot { display: none; }
+  .s10 .legend .it { display: flex; align-items: center; gap: 8px; }
+  .s10 .legend .sw { width: 12px; height: 12px; border-radius: 3px; }
+
+  /* ========== SLIDE 11 — Demo ========== */
+  .s11 {
+    background:
+      radial-gradient(900px 500px at 75% 35%, oklch(0.30 0.045 195 / 0.45), transparent 60%),
+      var(--bg);
+  }
+  .s11 .frame { justify-content: center; }
+  .s11 .layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .s11 .demoplate {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 60px 56px;
+    text-align: center;
+  }
+  .s11 .demoplate .live {
+    font-family: var(--mono); font-size: 26px;
+    color: var(--accent); letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .s11 .demoplate .live .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 currentColor;
+    animation: pulse 1.6s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 60%, transparent); }
+    100% { box-shadow: 0 0 0 22px transparent; }
+  }
+  .s11 .demoplate h3 {
+    font-size: 64px; line-height: 1.05;
+    font-weight: 600; letter-spacing: -0.02em;
+    margin-top: 24px;
+  }
+  .s11 .demoplate .meta {
+    margin-top: 24px;
+    font-family: var(--mono); font-size: 24px; color: var(--muted);
+  }
+  .s11 .right h4 {
+    font-family: var(--mono); font-size: 24px;
+    color: var(--accent); letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 500; margin-bottom: 24px;
+  }
+  .s11 .right ul { display: flex; flex-direction: column; gap: 24px; }
+  .s11 .right li {
+    font-size: 28px; line-height: 1.45; color: var(--fg-2);
+    padding-left: 32px; position: relative;
+  }
+  .s11 .right li::before {
+    content: ""; position: absolute; left: 0; top: 18px;
+    width: 16px; height: 2px; background: var(--accent);
+  }
+  .s11 .right li b { color: var(--fg); font-weight: 500; }
+
+  /* ========== SLIDE 12 — Recap ========== */
+  .s12 .grid {
+    margin-top: 12px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 32px;
+  }
+  .s12 .card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 40px 44px;
+    display: flex; flex-direction: column; gap: 18px;
+    position: relative;
+  }
+  .s12 .card .num {
+    font-family: var(--mono);
+    font-size: 26px;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+  }
+  .s12 .card h3 {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .s12 .card h3 .mono { font-family: var(--mono); font-size: 36px; color: var(--accent-2); }
+  .s12 .card p {
+    font-size: 24px; line-height: 1.45; color: var(--fg-2);
+    word-break: break-word;
+  }
+  .s12 .card code {
+    font-family: var(--mono);
+    font-size: 24px;
+    background: var(--surface);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  /* ========== SLIDE 13 — Q&A ========== */
+  .s13 {
+    background:
+      radial-gradient(800px 600px at 50% 50%, oklch(0.28 0.045 195 / 0.55), transparent 60%),
+      var(--bg);
+  }
+  .s13 .frame { align-items: center; justify-content: center; text-align: center; padding: 100px 240px; }
+  .s13 h1 {
+    font-size: 240px;
+    line-height: 0.95;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+  .s13 h1 .accent { color: var(--accent); }
+  .s13 .sub {
+    margin-top: 48px;
+    font-size: 36px;
+    color: var(--fg-2);
+    line-height: 1.4;
+    max-width: 1200px;
+    text-wrap: balance;
+  }
+  .s13 .links {
+    margin-top: 64px;
+    display: flex; gap: 28px;
+  }
+  .s13 .links .pill { font-size: 24px; padding: 14px 24px; }
+
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ========== SLIDE 1 — Tiêu đề ========== -->
+<section data-label="01 Title" class="s1">
+  <div class="frame">
+    <div class="kicker">
+      <div class="badge">SEMINAR SOFTWARE DEVELOPMENT</div>
+      <div class="meta">Lâm · 2026</div>
+    </div>
+    <h1>Claude Code</h1>
+    <div class="sub">Những thứ bạn hay bỏ sót — dù đã dùng lâu.</div>
+  </div>
+  <div class="terminal">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="row"><span class="prompt">$</span> npm install -g @anthropic-ai/claude-code</div>
+    <div class="row"><span class="prompt">$</span> claude<span class="cursor"></span></div>
+  </div>
+  <div class="slide-foot">claude-code / seminar.deck</div>
+  <div class="slide-num">01 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 2 — Bạn đang dùng Claude ở mức nào ========== -->
+<section data-label="02 Claude là gì" class="s2">
+  <div class="frame">
+    <div class="eyebrow">02 — Bối cảnh</div>
+    <h2 class="title" style="margin-top: 28px;">Bạn đang dùng Claude ở mức nào?</h2>
+    <p class="lead">Claude là AI assistant của Anthropic — có thể đọc code, viết code, gọi tool, tự lên kế hoạch và thực thi task nhiều bước. <b>Nhưng đa số mọi người mới chỉ dùng ở mức cơ bản nhất.</b></p>
+
+    <div class="compare-table">
+      <div class="head">
+        <div class="col left">Cách dùng phổ biến</div>
+        <div class="col right">Cách dùng tối ưu</div>
+      </div>
+      <div class="row">
+        <div class="cell left">Hỏi <span class="arrow">→</span> nhận text <span class="arrow">→</span> copy paste vào code</div>
+        <div class="cell right"><span class="mark">→</span>Claude đọc trực tiếp codebase của bạn</div>
+      </div>
+      <div class="row">
+        <div class="cell left">Giải thích context lại mỗi lần hỏi</div>
+        <div class="cell right"><span class="mark">→</span>Claude nhớ project qua <span class="mono" style="color:var(--accent-2)">CLAUDE.md</span></div>
+      </div>
+      <div class="row">
+        <div class="cell left">Claude chỉ tư vấn</div>
+        <div class="cell right"><span class="mark">→</span>Claude thực thi, sửa file, chạy lệnh thật</div>
+      </div>
+    </div>
+
+    <div class="closing">“<b>Hôm nay mình sẽ nói về cách chuyển từ cột trái sang cột phải.</b>”</div>
+  </div>
+  <div class="slide-foot">02 — Bối cảnh</div>
+  <div class="slide-num">02 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 3 — Claude Code là gì ========== -->
+<section data-label="03 Claude Code" class="s3">
+  <div class="frame">
+    <div class="eyebrow">03 — Công cụ</div>
+    <h2 class="title" style="margin-top: 28px;">Claude Code — Claude trong terminal của bạn.</h2>
+    <div class="layout">
+      <div class="body-list">
+        <div class="item"><div class="num">01</div><div>CLI tool chạy thẳng trong terminal — <span style="color:var(--fg)">không cần mở browser</span>.</div></div>
+        <div class="item"><div class="num">02</div><div>Đọc được toàn bộ codebase, thao tác file thật, chạy lệnh thật trong project.</div></div>
+        <div class="item"><div class="num">03</div><div>Tích hợp trực tiếp vào workflow dev — <span style="color:var(--fg)">không gián đoạn context</span> khi đang làm việc.</div></div>
+        <div class="quote">
+          “Hôm nay mình không nói về cách <em>chat</em> với Claude.<br>
+          Mình nói về cách biến Claude thành một <em>thành viên thực sự</em> trong team.”
+        </div>
+      </div>
+      <div>
+        <div class="code"><span class="c-cmt"># Cài đặt một lần</span>
+<span class="c-key">npm</span> install -g <span class="c-str">@anthropic-ai/claude-code</span>
+
+<span class="c-cmt"># Mở Claude trong project hiện tại</span>
+<span class="c-key">claude</span>
+
+<span class="c-cmt"># …và bắt đầu trò chuyện</span>
+<span class="c-tag">›</span> Refactor file auth.ts theo convention
+  của project, viết test cho hàm
+  validateToken().
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">03 — Công cụ</div>
+  <div class="slide-num">03 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 4 — Pain ========== -->
+<section data-label="04 Pain" class="s4">
+  <div class="frame">
+    <div>
+      <div class="eyebrow">04 — Vấn đề</div>
+      <h2 class="title" style="margin-top: 28px;">Bạn có thấy quen không?</h2>
+    </div>
+    <div class="scenario">
+      <div class="quote">khi tạo page mới, sử dụng component <span class="accent">Button</span> ở <span class="mono amber">@/Button.tsx</span></div>
+      <div class="meta">— bạn, lần thứ 5 trong tuần, giải thích lại từ đầu cho Claude</div>
+    </div>
+    <div class="pains">
+      <div class="pain">Mỗi session mới <b>= Claude không biết gì</b> về project của bạn.</div>
+      <div class="pain">Bạn tốn 5–10 phút đầu mỗi session chỉ để <b>"onboard" lại Claude</b>.</div>
+    </div>
+  </div>
+  <div class="slide-foot">04 — Vấn đề</div>
+  <div class="slide-num">04 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 5 — CLAUDE.md ========== -->
+<section data-label="05 CLAUDE.md" class="s5">
+  <div class="frame">
+    <div class="eyebrow">05 — Bộ nhớ dài hạn</div>
+    <h2 class="title" style="margin-top: 28px; margin-bottom: 20px;">CLAUDE.md — tạo một lần, dùng mãi mãi.</h2>
+    <div class="layout">
+      <div class="left">
+        <p class="body">Một file markdown ở root project. Claude tự đọc nó <span style="color:var(--fg)">mỗi khi mở session</span> trong project đó.</p>
+        <h4 style="font-family: var(--mono); font-size: 24px; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; font-weight: 500; margin-top: 18px; margin: 18px 0px 20px">Ghi gì vào đó</h4>
+        <ul>
+          <li>Tech stack — React + TypeScript + Ant Design + Go Backend</li>
+          <li>UI Pattern — sử dụng component nào cho case cụ thể</li>
+          <li>Kiến trúc — cấu trúc thư mục, styling, design token,...</li>
+          <li>Quy trình tạo module mới — tạo page, api define, ....</li>
+          <li>Lỗi Claude hay mắc — sử dụng sai component, dùng type <span class="mono amber">any</span>,...</li>
+        </ul>
+        <div class="tip"><b>Tip:</b> đừng cố viết hoàn hảo từ đầu. Cứ dùng Claude bình thường — khi gặp instruction nào đáng tái sử dụng, bảo Claude tự ghi vào CLAUDE.md luôn.</div>
+      </div>
+      <div class="right">
+        <div class="filebox">
+          <div class="filebox-head">CLAUDE.md</div>
+          <div class="filebox-body"># Project: CraziGoods Admin
+
+## Tech stack
+- React + TypeScript
+- Ant Design (UI library)
+- Go Backend
+
+## UI Pattern
+- Table list: dùng @/BaseTable
+- Modal: `useModal()` từ /hooks
+
+## Kiến trúc
+- src/pages, src/components,
+  src/hooks, src/api
+- Styling: design token /tokens.ts
+
+## Quy trình tạo module mới
+- Tạo page trong @/pages
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">05 — Bộ nhớ dài hạn</div>
+  <div class="slide-num">05 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 6 — Chia nhỏ ========== -->
+<section data-label="06 Tách CLAUDE.md" class="s6">
+  <div class="frame">
+    <div class="eyebrow">06 — Khi file đã lớn</div>
+    <h2 class="title" style="margin-top: 28px; margin-bottom: var(--gap-title);">Tách ra theo domain — đừng để một file khổng lồ.</h2>
+    <div class="layout">
+      <div class="col">
+        <h3>// Cách import</h3>
+        <div class="tree"># CLAUDE.md  (file tổng)
+
+@import ./docs/architecture.md
+@import ./docs/ui-pattern.md
+@import ./docs/new-module-guide.md
+</div>
+        <div class="tip" style="margin-top:24px;padding: 20px 28px; background: color-mix(in oklch, var(--accent) 12%, var(--bg)); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 24px; color: var(--fg-2); line-height: 1.4;">
+          <b style="color:var(--accent);font-weight:600">Tip:</b> có 2 loại CLAUDE.md —
+          <span class="mono" style="color:var(--fg)">./CLAUDE.md</span> trong project,
+          và <span class="mono" style="color:var(--fg)">~/.claude/CLAUDE.md</span> global cho preferences cá nhân.
+        </div>
+      </div>
+      <div class="col">
+        <h3>// Cấu trúc thực tế</h3>
+        <div class="tree">project/
+├── CLAUDE.md              ← chỉ chứa @import
+├── docs/
+│   ├── architecture.md    ← kiến trúc hệ thống
+│   ├── ui-pattern.md     ← coding convention
+│   └── new-module-guide.md   ← endpoint quan trọng
+├── src/
+└── …
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">06 — Khi file đã lớn</div>
+  <div class="slide-num">06 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 7 — Context window ========== -->
+<section data-label="07 Context window" class="s7">
+  <div class="frame">
+    <div class="eyebrow">07 — Bộ nhớ ngắn hạn</div>
+    <h2 class="title" style="margin-top: 28px; margin-bottom: 20px;">Context window — giới hạn bạn cần biết.</h2>
+    <p class="body" style="max-width: 1500px;">Mỗi session, Claude có một "bộ nhớ ngắn hạn". Khi nó đầy → Claude bắt đầu <span style="color:var(--fg)">quên phần đầu</span>, kết quả kém đi, lặp lỗi cũ, mất nhất quán.</p>
+
+    <div class="ctxbar">
+      <div class="fill"></div>
+      <div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="ctxlabel">
+      <span>0 tokens</span>
+      <span>session đang đầy — Claude bắt đầu "quên"</span>
+      <span style="color:var(--rose);">Sonnet 4.6: 200k tokens</span>
+    </div>
+
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th style="width:240px;">Lệnh</th>
+          <th>Tác dụng</th>
+          <th style="width:480px;">Khi nào dùng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cmd">/context</td>
+          <td>Xem đang dùng bao nhiêu token, còn bao nhiêu chỗ trống</td>
+          <td class="when">Khi nghi ngờ context gần đầy — Claude bắt đầu "lẫn"</td>
+        </tr>
+        <tr>
+          <td class="cmd">/clear</td>
+          <td>Xóa toàn bộ conversation, bắt đầu từ đầu</td>
+          <td class="when">Khi chuyển sang task hoàn toàn khác, không cần lịch sử cũ</td>
+        </tr>
+        <tr>
+          <td class="cmd">/compact</td>
+          <td>Tóm tắt conversation, giải phóng token nhưng giữ ý chính</td>
+          <td class="when">Session dài, đang ở giữa task, muốn tiếp tục mà không reset</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-foot">07 — Bộ nhớ ngắn hạn</div>
+  <div class="slide-num">07 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 8 — Caveman ========== -->
+<section data-label="08 Caveman" class="s8">
+  <div class="frame">
+    <div class="eyebrow">08 — Skill: Caveman</div>
+    <h2 class="title" style="margin-top: 28px;">Caveman — <span class="amber">giúp Claude nói ít hơn nhưng vẫn hiểu </span></h2>
+    <p class="lead">Claude mặc định rất "lịch sự": <span class="mono muted">"Sure! I'd be happy to help…"</span> — 8–10 token vô nghĩa trước khi vào vấn đề. Caveman bắt nó bỏ filler, giữ nguyên độ chính xác. <b style="color:var(--accent)">Tiết kiệm ~75% token output.</b></p>
+
+    <div class="compare">
+      <div class="card">
+        <div class="head">
+          <span>Normal Claude</span>
+          <span class="tokens">69 tokens</span>
+        </div>
+        <div class="quote">"The reason your React component is re-rendering is likely because you're creating a new object reference on each render cycle…"</div>
+      </div>
+      <div class="card caveman">
+        <div class="head">
+          <span style="color:var(--accent)">/caveman</span>
+          <span class="tokens">19 tokens</span>
+        </div>
+        <div class="quote">"New object ref each render. Inline object prop = new ref = re-render. Wrap in <span class="mono amber">useMemo</span>."</div>
+      </div>
+    </div>
+
+    <div class="install">
+      <div class="code"><span class="c-key">claude</span> install-skill <span class="c-str">JuliusBrussee/caveman</span></div>
+      <div class="trigger">Trigger: gõ <code>/caveman</code> hoặc “less tokens please”</div>
+    </div>
+  </div>
+  <div class="slide-foot">08 — Skill</div>
+  <div class="slide-num">08 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 9 — Agents intro ========== -->
+<section data-label="09 Agents intro" class="s9">
+  <div class="frame">
+    <div class="eyebrow">09 — Khái niệm</div>
+    <h2 class="title" style="margin-top: 28px;">Agents — Claude không chỉ trả lời, Claude <span class="accent">hành động</span>.</h2>
+    <div class="layout">
+      <div class="left">
+        <p class="lead">Cho đến giờ: bạn hỏi → Claude trả lời bằng text.<br><br>
+        <b>Agent mode:</b> Claude có thể gọi vào hệ thống thực của bạn — lấy dữ liệu, tính toán, chạy logic — rồi mới trả lời.</p>
+        <p class="lead" style="margin-top: 28px; color: var(--muted);">Bạn định nghĩa <b style="color:var(--accent)">tools</b>. Claude tự quyết định dùng tool nào, khi nào, với params gì.</p>
+      </div>
+      <div class="right">
+        <h4>Tại sao quan trọng</h4>
+        <div class="bullet"><b>Không phải viết if-else</b> cho từng câu hỏi — Claude tự định tuyến.</div>
+        <div class="bullet"><b>Tự chọn tool phù hợp</b> dựa vào ý định của user, không cần keyword matching.</div>
+        <div class="bullet"><b>Gọi nhiều tools trong 1 lượt</b> để tổng hợp dữ liệu từ nhiều nguồn rồi mới trả lời.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">09 — Agents</div>
+  <div class="slide-num">09 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 10 — Flow diagram ========== -->
+<section data-label="10 Agent flow" class="s10">
+  <div class="frame">
+    <div class="top">
+      <div>
+        <div class="eyebrow">10 — Flow</div>
+        <h2 style="margin-top: 18px;">Agent hoạt động như thế nào?</h2>
+      </div>
+      <div class="key">
+        <b>Key insight:</b> Claude không tự chạy query. Claude chỉ <b>ra lệnh</b> cho hệ thống của bạn — bạn kiểm soát hoàn toàn những gì Claude được phép làm.
+      </div>
+    </div>
+
+    <div class="flow">
+
+      <!-- LEFT lane: User + UI -->
+      <div class="lane">
+        <div class="node n-user" style="margin-top: 40px;">
+          <div class="role">① User</div>
+          <div class="text">"Tồn kho sản phẩm A còn bao nhiêu?"
+            <span class="small">Nhân viên hỏi bằng ngôn ngữ tự nhiên.</span>
+          </div>
+        </div>
+
+        <div style="flex:1;"></div>
+
+        <div class="node n-ui" style="margin-bottom: 40px;">
+          <div class="role">⑤ UI</div>
+          <div class="text">Render câu trả lời cho nhân viên.
+            <span class="small">Có thể kèm CTA "Tạo PO".</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER lane: Claude + arrows -->
+      <div class="center">
+        <div class="step in">
+          <div class="arrow-l fwd"></div>
+          <div class="node n-claude">
+            <div class="role">② Claude — nhận câu hỏi</div>
+            <div class="text">Nhận câu hỏi + danh sách tools bạn cung cấp. Suy luận:
+              <span class="small">"Cần dùng tool <span class="mono" style="color:var(--accent-2)">get_inventory</span> với product=A"</span>
+            </div>
+          </div>
+          <div></div>
+        </div>
+
+        <div class="step tool">
+          <div></div>
+          <div class="node n-claude">
+            <div class="role">③ Claude → hệ thống</div>
+            <div class="text">Trả về tool call:
+              <code>{ tool: "get_inventory",
+  params: { product: "A" } }</code>
+            </div>
+          </div>
+          <div class="arrow-r fwd"></div>
+        </div>
+
+        <div class="step return">
+          <div></div>
+          <div class="node n-claude">
+            <div class="role">④ Claude — tổng hợp</div>
+            <div class="text">Nhận kết quả từ DB → diễn giải tự nhiên:
+              <span class="small">"Sản phẩm A còn 120 cái trong kho."</span>
+            </div>
+          </div>
+          <div class="arrow-r back"></div>
+        </div>
+
+        <div class="step out">
+          <div class="arrow-l back"></div>
+          <div class="node n-claude" style="background: transparent; border-style: dashed;">
+            <div class="role" style="color:var(--accent-2);">→ gửi xuống UI</div>
+            <div class="text" style="color:var(--muted)">Câu trả lời được render.</div>
+          </div>
+          <div></div>
+        </div>
+      </div>
+
+      <!-- RIGHT lane: System + DB -->
+      <div class="lane">
+        <div class="node n-system" style="margin-top: 40px;">
+          <div class="role" style="color:var(--muted)">Hệ thống của BẠN</div>
+          <div class="text" style="color:var(--fg-2)">Frontend / Backend nhận tool call và thực thi function tương ứng.
+            <span class="small">Bạn quyết định function nào tồn tại.</span>
+          </div>
+        </div>
+
+        <div class="node n-db">
+          <div class="role">Database</div>
+          <div class="text">Trả về:
+            <code style="background:var(--surface);">{ stock: 120,
+  unit: "cái" }</code>
+          </div>
+        </div>
+
+        <div style="flex:1;"></div>
+      </div>
+
+    </div>
+
+    <div class="legend">
+      <div class="it"><span class="sw" style="background:var(--violet);"></span>User</div>
+      <div class="it"><span class="sw" style="background:var(--accent);"></span>Claude</div>
+      <div class="it"><span class="sw" style="background:var(--muted);"></span>Hệ thống của bạn</div>
+      <div class="it"><span class="sw" style="background:var(--green);"></span>Database</div>
+      <div class="it"><span class="sw" style="background:var(--accent-2);"></span>UI</div>
+    </div>
+  </div>
+  <div class="slide-foot">10 — Agent flow</div>
+  <div class="slide-num">10 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 11 — Demo ========== -->
+<section data-label="11 Demo" class="s11">
+  <div class="frame">
+    <div class="eyebrow" style="margin-bottom: 36px;">11 — Demo trực tiếp</div>
+    <div class="layout">
+      <div class="demoplate">
+        <div class="live"><span class="dot"></span>Live demo</div>
+        <h3>Inventory Agent —<br>CraziGoods.</h3>
+        <div class="meta">presenter switches to terminal →</div>
+      </div>
+      <div class="right">
+        <h4>Những gì agent này làm</h4>
+        <ul>
+          <li>Nhận câu hỏi tự nhiên từ <b>nhân viên mua hàng</b></li>
+          <li>Tự gọi <b>API tồn kho</b> → so sánh với <b>lệnh sản xuất đang mở</b></li>
+          <li>Đề xuất có cần <b>tạo purchase order</b> hay không</li>
+          <li>Toàn bộ logic nằm trong <b>tools definition</b> — không hardcode từng case</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">11 — Demo</div>
+  <div class="slide-num">11 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 12 — Recap ========== -->
+<section data-label="12 Recap" class="s12">
+  <div class="frame">
+    <div class="eyebrow">12 — Tổng kết</div>
+    <h2 class="title" style="margin-top: 28px; margin-bottom: 20px;">4 thứ bạn có thể làm <span class="accent">ngay hôm nay</span>.</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="num">01</div>
+        <h3><span class="mono">CLAUDE.md</span></h3>
+        <p>Tạo file này cho project đang làm. Bắt đầu với 3–5 dòng convention cơ bản nhất — đừng cố hoàn hảo.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3><span class="mono">/context</span> &amp; <span class="mono">/compact</span></h3>
+        <p>Dùng khi thấy Claude bắt đầu "lẫn" trong session dài. <code>/compact</code> trước khi <code>/clear</code>.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Caveman</h3>
+        <p>Cài skill <span style="color:var(--accent);font-family:var(--mono);font-size:24px">JuliusBrussee/caveman</span>, gõ <code>/caveman</code> khi cần tiết kiệm token.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Agents</h3>
+        <p>Đang build feature nào cần query data? Thử wrap nó thành <b style="color:var(--fg);font-weight:500">tool</b> cho Claude — Claude tự lo phần định tuyến.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">12 — Recap</div>
+  <div class="slide-num">12 / 13</div>
+</section>
+
+
+<!-- ========== SLIDE 13 — Q&A ========== -->
+<section data-label="13 Q&amp;A" class="s13">
+  <div class="frame">
+    <h1>Câu hỏi<span class="accent">?</span></h1>
+    <div class="sub">Hoặc — <span style="color:var(--accent)">tool nào trong team mình</span> nên build thành agent đầu tiên?</div>
+    <div class="links">
+      <div class="pill"><span class="dot"></span><span class="mono">github.com/JuliusBrussee/caveman</span></div>
+      <div class="pill"><span class="dot" style="background:var(--accent-2);"></span><span class="mono">docs.anthropic.com/claude-code</span></div>
+    </div>
+  </div>
+  <div class="slide-foot">— end —</div>
+  <div class="slide-num">13 / 13</div>
+</section>
+
+</deck-stage>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "palette": "amber",
+    "typo": "modern",
+    "vibe": "soft"
+  }/*EDITMODE-END*/;
+
+  function applyTweaks(t) {
+    const r = document.documentElement;
+    r.setAttribute('data-palette', t.palette);
+    r.setAttribute('data-typo', t.typo);
+    r.setAttribute('data-vibe', t.vibe);
+  }
+  applyTweaks(TWEAK_DEFAULTS);
+
+  function App() {
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    React.useEffect(() => { applyTweaks(t); }, [t]);
+    return (
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Palette" />
+        <TweakColor
+          label="Mood"
+          value={t.palette === 'teal'    ? ['#5fd0c2','#1a2128','#e8d896']
+               : t.palette === 'amber'   ? ['#f5b04a','#1d1815','#e6907a']
+               : t.palette === 'magenta' ? ['#e07ab8','#1b1822','#a48ce0']
+               :                            ['#0a8a8a','#f6f4ef','#b27130']}
+          options={[
+            ['#5fd0c2','#1a2128','#e8d896'],
+            ['#f5b04a','#1d1815','#e6907a'],
+            ['#e07ab8','#1b1822','#a48ce0'],
+            ['#0a8a8a','#f6f4ef','#b27130'],
+          ]}
+          onChange={(v) => {
+            const key = JSON.stringify(v);
+            const map = {
+              [JSON.stringify(['#5fd0c2','#1a2128','#e8d896'])]: 'teal',
+              [JSON.stringify(['#f5b04a','#1d1815','#e6907a'])]: 'amber',
+              [JSON.stringify(['#e07ab8','#1b1822','#a48ce0'])]: 'magenta',
+              [JSON.stringify(['#0a8a8a','#f6f4ef','#b27130'])]: 'daylight',
+            };
+            setTweak('palette', map[key] || 'teal');
+          }}
+        />
+
+        <TweakSection label="Typography" />
+        <TweakSelect label="Voice" value={t.typo}
+          options={[
+            { value: 'modern',    label: 'Modern sans' },
+            { value: 'editorial', label: 'Editorial serif' },
+            { value: 'mono',      label: 'Mono-first' },
+          ]}
+          onChange={(v) => setTweak('typo', v)} />
+
+        <TweakSection label="Surface" />
+        <TweakRadio label="Vibe" value={t.vibe}
+          options={[
+            { value: 'soft',      label: 'Soft' },
+            { value: 'crisp',     label: 'Crisp' },
+            { value: 'brutalist', label: 'Brutal' },
+          ]}
+          onChange={(v) => setTweak('vibe', v)} />
+      </TweaksPanel>
+    );
+  }
+
+  const root = document.createElement('div');
+  root.setAttribute('data-noncommentable', '');
+  document.body.appendChild(root);
+  ReactDOM.createRoot(root).render(<App />);
+</script>
+
+</body>
+</html>
